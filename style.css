@@ -579,7 +579,8 @@ form,
 pre {
   padding: 3.2vw;
 }
-.use svg.drawing {
+.machine-render {display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 8px #0007);background:radial-gradient(ellipse at 50% 48%,#52657455,transparent 70%)}
+.use .machine-render {
   max-height: 260px;
 }
 .option,

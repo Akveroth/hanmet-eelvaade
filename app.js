@@ -47,7 +47,7 @@ function serviceList() {
   return `<section class="pad">${label("Hanmet OÜ")}<h2>${tr(nav[0])}</h2>${services.map(([name, desc], idx) => `<a class="row" href="${url("services/" + idx)}"><small>0${idx + 1}</small><h3>${tr(name)}</h3><p>${tr(desc)}</p>${arrow("ne")}</a>`).join("")}</section>`;
 }
 function applications() {
-  return `<section class="pad split muted"><div>${label("Kasutusalad|Applications|Käyttökohteet")}<h2>${tr("Mida teisaldate?|What do you move?|Mitä siirrätte?")}</h2>${industry.map(([name], idx) => `<button class="option" data-choice="${idx}" aria-pressed="${choice === idx}">${tr(name)}${arrow()}</button>`).join("")}</div><div class="use">${blueprint(industry[choice][2], 1)}<h3>${tr(industry[choice][0])}</h3><p>${tr(industry[choice][1])}</p>${button("quote/use" + choice)}</div></section>`;
+  return `<section class="pad split muted"><div>${label("Kasutusalad|Applications|Käyttökohteet")}<h2>${tr("Mida teisaldate?|What do you move?|Mitä siirrätte?")}</h2>${industry.map(([name], idx) => `<button class="option" data-choice="${idx}" aria-pressed="${choice === idx}">${tr(name)}${arrow()}</button>`).join("")}</div><div class="use">${modelStill(industry[choice][2])}<h3>${tr(industry[choice][0])}</h3><p>${tr(industry[choice][1])}</p>${button("quote/use" + choice)}</div></section>`;
 }
 function gallery(count = 4) {
   return `<section class="pad">${label("Hanmet OÜ")}<div class="spread"><h2>${tr(nav[1])}</h2>${count === 2 ? link("projects", "Kõik tööd|All projects|Kaikki projektit", "textlink", arrow()) : ""}</div><div class="gallery">${projects
@@ -62,7 +62,7 @@ const instructions = "Pakkumiseks vajalik|What to provide|Tarjousta varten";
 function detail(project) {
   let idx = Number(sub),
     data = (project ? projects : services)[idx];
-  return `<section class="pad split detail"><div>${link(page, nav[project ? 1 : 0], "textlink", arrow("left"))}<h1>${tr(data[0])}</h1><p>${tr(data[1])}</p>${project ? "" : `<p>${tr(data[2])}</p>`}<h3>${tr(instructions)}</h3><p>${tr(data.at(-1))}</p>${button("quote/" + (project ? "p" : "s") + idx, project ? "Küsi sarnast lahendust|Request a similar solution|Pyydä vastaavaa ratkaisua" : quote)}</div>${project ? photo(idx) : `<div class="panel dark">${idx === 2 ? chamber() : blueprint(idx === 3, idx % 3)}${link(idx === 2 ? "production" : "projects", idx === 2 ? "Kontrolli mõõte|Check dimensions|Tarkista mitat" : nav[1], "textlink", arrow())}</div>`}</section>${project ? gallery() : [technical() + applications(), stats(), check(), contact()][idx]}`;
+  return `<section class="pad split detail"><div>${link(page, nav[project ? 1 : 0], "textlink", arrow("left"))}<h1>${tr(data[0])}</h1><p>${tr(data[1])}</p>${project ? "" : `<p>${tr(data[2])}</p>`}<h3>${tr(instructions)}</h3><p>${tr(data.at(-1))}</p>${button("quote/" + (project ? "p" : "s") + idx, project ? "Küsi sarnast lahendust|Request a similar solution|Pyydä vastaavaa ratkaisua" : quote)}</div>${project ? photo(idx) : `<div class="panel dark">${idx === 2 ? chamber() : modelStill(idx === 3)}${link(idx === 2 ? "production" : "projects", idx === 2 ? "Kontrolli mõõte|Check dimensions|Tarkista mitat" : nav[1], "textlink", arrow())}</div>`}</section>${project ? gallery() : [technical() + applications(), stats(), check(), contact()][idx]}`;
 }
 function stats() {
   return `<section class="pad muted">${label(nav[2])}<h2>${tr("Tootmisvõimekus|Capabilities|Tuotantokyky")}</h2><div class="stats">${["4000 m²", "530 m²", "570 m²", "3000 mm / 220 t", "MIG · MAG · TIG · MMA", tr("Saagimine ja puurimine|Sawing and drilling|Sahaus ja poraus")].map((value, idx) => `<div><p>${tr(capability[idx])}</p><h3>${value}</h3></div>`).join("")}</div></section>`;
@@ -327,3 +327,8 @@ document.addEventListener("keydown", (event) => {
 });
 window.addEventListener("hashchange", render);
 render();
+
+function modelStill(isChain) {
+  const name = isChain ? "Kettkonveier|Chain conveyor|Ketjukuljetin" : "Kruvikonveier|Screw conveyor|Ruuvikuljetin";
+  return `<img class="machine-render" src="assets/${isChain ? 'chain' : 'screw'}.webp" alt="${tr(name)} · 3D" width="1102" height="656">`;
+}
