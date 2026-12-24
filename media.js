@@ -1,0 +1,1 @@
+const media=['D400_screw_conveyor-scaled.jpg','D400_screws-scaled.jpg','Shaftless_screw_conveyor_sections-scaled.jpg','Chain_conveyor_section.jpg','hanmet_logo_hele.png'].map((file,index)=>'https://hanmet.ee/wp-content/uploads/'+(index===4?'2023/12/':'2024/01/')+file)
