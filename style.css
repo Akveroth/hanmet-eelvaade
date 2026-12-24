@@ -1112,3 +1112,12 @@ footer .logo img {
 .model .orbit button{width:40px;height:40px;border:1px solid #ffffff40;color:white;font-size:21px;background:#171c21}
 .model .orbit button:hover{color:#ff803d}
 @media(max-width:850px){.technical .model{margin-top:20px}}
+
+.hero .intro {
+  color: #fff;
+  background: linear-gradient(90deg,rgba(9,16,23,.88),rgba(12,19,27,.55) 65%,rgba(12,19,27,.26)),linear-gradient(0deg,#0b111ab0,transparent 75%),url("assets/ajam.webp") center 46%/cover no-repeat #151b20;
+}
+.hero .intro p,.hero .scroll {color:#f2f5f7}
+.hero .intro .outline {background:#11182094;border-color:#ffffffa6;color:white}
+.hero .intro .outline:hover {background:white;color:#14191d}
+.hero .intro h1,.hero .intro p {text-shadow:0 2px 10px #0007}
