@@ -38,7 +38,7 @@ function slider() {
   return `${photo(slide)}<div class="slidebar"><div><div class="counter">0${slide + 1}<span style="--progress:${25 * (slide + 1)}%"></span>04</div>${link("projects/" + slide, projects[slide][0], "", arrow("ne"))}</div>${[-1, 1].map((num, idx) => `<button class="round" data-slide="${num}" aria-label="${tr(idx ? "Järgmine|Next|Seuraava" : "Eelmine|Previous|Edellinen")}">${arrow(idx ? "" : "left")}</button>`).join("")}</div>`;
 }
 function home() {
-  return `<section class="hero"><div class="intro">${label("Hanmet OÜ &nbsp; / &nbsp; Pärnumaa, Eesti|Hanmet OÜ &nbsp; / &nbsp; Pärnumaa, Estonia|Hanmet OÜ &nbsp; / &nbsp; Pärnumaa, Viro")}<h1>${tr("Konveierid ja<br>tööstusseadmed|Conveyors and<br>industrial equipment|Kuljettimet ja<br>teollisuuslaitteet")}<em>.</em></h1><p>${tr("Teie joonistest või meie projektist kuni valmistamise, paigalduse ja hoolduseni.|From your drawings or our design through to manufacturing, installation and service.|Teidän piirustuksistanne tai meidän suunnitelmastamme valmistukseen, asennukseen ja huoltoon.")}</p><div class="actions">${button()}${link("projects", "Tutvu töödega|Explore projects|Katso projektit", "btn outline", arrow())}</div><button class="scroll" data-scroll>${arrow("down")}${tr("Keri alla|Scroll down|Vieritä alas")}</button></div><div class="slider" aria-live="polite">${slider()}</div></section>${technical()}${serviceList()}${applications()}${gallery(2)}`;
+  return `<section class="hero"><div class="intro">${label("Hanmet OÜ &nbsp; / &nbsp; Pärnumaa, Eesti|Hanmet OÜ &nbsp; / &nbsp; Pärnumaa, Estonia|Hanmet OÜ &nbsp; / &nbsp; Pärnumaa, Viro")}<h1>${tr("Konveierid ja<br>tööstusseadmed|Conveyors and<br>industrial equipment|Kuljettimet ja<br>teollisuuslaitteet")}<em>.</em></h1><p>${tr("Teie joonistest või meie projektist kuni valmistamise, paigalduse ja hoolduseni.|From your drawings or our design through to manufacturing, installation and service.|Teidän piirustuksistanne tai meidän suunnitelmastamme valmistukseen, asennukseen ja huoltoon.")}</p><div class="actions">${button()}${link("projects", "Tutvu töödega|Explore projects|Katso projektit", "btn outline", arrow())}</div><button class="scroll" data-scroll>${arrow("down")}${tr("Keri alla|Scroll down|Vieritä alas")}</button></div><div class="slider" aria-live="polite">${slider()}</div></section>${technical()}${story()}${serviceList()}${applications()}${gallery(2)}${album()}`;
 }
 function technical() {
   return `<section class="technical dark"><div>${label("Tehniline vaade|Technical view|Tekninen näkymä")}<h2>${tr(chain ? "Kettkonveier|Chain conveyor|Ketjukuljetin" : "Kruvikonveier|Screw conveyor|Ruuvikuljetin")}</h2><div class="switches">${["Kruvikonveier|Screw conveyor|Ruuvikuljetin", "Kettkonveier|Chain conveyor|Ketjukuljetin"].map((name, idx) => `<button data-chain="${idx}" aria-pressed="${idx === chain}">${tr(name)}</button>`).join("")}</div><div class="parts">${[0, chain ? 3 : 1, 2].map((num, idx) => `<button data-part="${idx}" aria-pressed="${idx === part}">0${idx + 1} &nbsp;${tr(parts[num][0])}</button>`).join("")}</div><p aria-live="polite">${tr(parts[part === 1 && chain ? 3 : part][1])}</p>${link("projects/" + (chain ? 3 : 0), more, "textlink", arrow("ne"))}</div><div class="model"><img src="assets/${chain?'chain':'screw'}.webp" alt="${tr(chain?'Kettkonveier|Chain conveyor|Ketjukuljetin':'Kruvikonveier|Screw conveyor|Ruuvikuljetin')}"><div class="orbit"><span>3D · ${tr("Lohista pööramiseks|Drag to rotate|Kierrä vetämällä")}</span><button value="-0.25" aria-label="${tr('Vähenda|Zoom out|Loitonna')}">−</button><button value="0" aria-label="${tr('Taasta vaade|Reset view|Palauta näkymä')}">↺</button><button value="0.25" aria-label="${tr('Suurenda|Zoom in|Lähennä')}">+</button></div></div></section>`;
@@ -97,9 +97,7 @@ function measure() {
       : "",
   );
 }
-function company() {
-  return `<section class="pad split"><div>${label("Hanmet OÜ")}<h1>${tr(nav[3])}</h1><p>${tr("Hanmet OÜ on Koongas tootmist korraldav Eesti tööstusseadmete tootja. Valmistame materjalikäitlusseadmeid ja metallkonstruktsioone, alates üksikdetailidest kuni terviklike konveieriteni.|Hanmet OÜ is an Estonian industrial equipment manufacturer with production in Koonga. We build material handling equipment and steel structures, from individual parts to complete conveyors.|Hanmet OÜ on Koongassa toimiva virolainen teollisuuslaitteiden valmistaja. Valmistamme materiaalinkäsittelylaitteita ja teräsrakenteita yksittäisosista kokonaisiin kuljettimiin.")}</p>${button("contact", nav[4])}</div><div class="grant"><h3>${tr("Investeeringutoetus|Investment support|Investointituki")}</h3><p>${tr("„Hanmet OÜ – inseneribüroost täislahendusi pakkuvaks ettevõtteks“. Toetuse abil soetati lehtmetalli painutuspink.|“Hanmet OÜ – from engineering office to full-service provider.” The grant funded the purchase of a sheet metal press brake.|”Hanmet OÜ – insinööritoimistosta kokonaisratkaisujen tarjoajaksi.” Tuella hankittiin ohutlevyn särmäyspuristin.")}</p></div></section>${stats()}`;
-}
+function company() {return story(true)+stats()+sectors()}
 const phone = '<a href="tel:+37253841481">+372 5384 1481</a>',
   mail = (name) => `<a href="mailto:${name}@hanmet.ee">${name}@hanmet.ee</a>`,
   map =
@@ -225,7 +223,7 @@ function render() {
       : page === "projects"
         ? /^[0-3]$/.test(sub)
           ? detail(true)
-          : gallery()
+          : gallery()+album()
         : page === "production"
           ? check() +
             stats() +
@@ -237,6 +235,7 @@ function render() {
               : page === "quote"
                 ? rfq()
                 : home();
+  main.insertAdjacentHTML("beforeend",support());
   find("footer").innerHTML =
     `${logo(true)}<div>${phone}${mail("info")}</div>${map}${linkedin}`;
   if (find(".fit")) measure();
