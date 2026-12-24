@@ -1102,3 +1102,12 @@ footer .logo img {
   stroke: var(--signal);
   stroke-width: 4;
 }
+.technical .model{min-width:0;align-self:center;background:radial-gradient(ellipse at 50% 49%,#52657455,transparent 70%)}
+.model canvas,.model img{display:block;width:100%;aspect-ratio:1.68;height:auto;object-fit:contain;touch-action:none;cursor:grab}
+.model canvas:active{cursor:grabbing}
+.model .orbit,.model.ready img{display:none}
+.model.ready .orbit{display:flex;align-items:center;justify-content:center;gap:6px}
+.model .orbit span{font:12px sans-serif;color:#c4cccf;margin-right:8px}
+.model .orbit button{width:40px;height:40px;border:1px solid #ffffff40;color:white;font-size:21px;background:#171c21}
+.model .orbit button:hover{color:#ff803d}
+@media(max-width:850px){.technical .model{margin-top:20px}}
