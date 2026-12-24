@@ -1150,3 +1150,26 @@ footer .logo img {
 html:has(.zoomphoto[open]){overflow:hidden}
 @media(max-width:980px){.workgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:750px){.funding,.sectorgrid{grid-template-columns:100%;gap:24px}.funding{padding:36px var(--pad)}.workgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.workgrid .workshot{aspect-ratio:1}.workgrid figcaption{font-size:13px;overflow-wrap:anywhere}.workshot span{width:32px;height:32px;font-size:20px}.story{gap:26px}.story h1,.story h2{font-size:8.2vw}.zoomphoto img{height:62dvh}}
+
+.hero + .technical {
+  --navy:#102541;
+  color:var(--navy);
+  background-color:#fff;
+  background-image:linear-gradient(107deg,#fff 21%,#ffffffd9 41%,transparent 90%),
+    linear-gradient(#2249740a 1px,transparent 1px),
+    linear-gradient(90deg,#2249740a 1px,transparent 1px),
+    linear-gradient(135deg,#fff,#e6eff7);
+  background-size:auto,36px 36px,36px 36px,auto;
+  border-bottom:1px solid #ccd9e3;
+}
+.hero + .technical p,.hero + .technical .orbit span{color:#3c5268}
+.hero + .technical .switches button{background:white;border-color:#aabac9;color:var(--navy)}
+.hero + .technical .switches button[aria-pressed=true],.hero + .technical .orbit button:hover{color:white;background:var(--navy);border-color:var(--navy)}
+.hero + .technical .parts button{color:#465a6e;border-color:#c2d0dc}
+.hero + .technical .parts button:is([aria-pressed=true],:hover),.hero + .technical .textlink{color:#b53c00;border-color:var(--signal)}
+.hero + .technical .model{background:radial-gradient(ellipse at center,#bdcfdf88,transparent 68%)}
+.hero + .technical .model :is(canvas,img){filter:drop-shadow(0 12px 9px #14294130)}
+.hero + .technical .orbit button{background:white;color:var(--navy);border-color:#aabac9}
+@media(max-width:750px){
+  .hero + .technical{background-image:linear-gradient(#fff 5%,#ffffffde 40%,transparent 80%),linear-gradient(#2249740a 1px,transparent 1px),linear-gradient(90deg,#2249740a 1px,transparent 1px),linear-gradient(#fff,#e6eff7);padding-block:36px}
+}
