@@ -870,8 +870,11 @@ footer .logo img {
   .scroll {
     display: none;
   }
-  .slider {
-    height: clamp(340px, 92vw, 530px);
+  .hero {
+    min-height: 0;
+  }
+  .hero .slider {
+    display: none;
   }
   .slidebar {
     padding: 0 var(--pad) 24px;
